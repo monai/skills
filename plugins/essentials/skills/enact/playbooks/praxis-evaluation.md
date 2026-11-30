@@ -1,0 +1,8 @@
+# Praxis evaluation
+
+Use the task, fixture, and output location supplied in the invocation prompt.
+
+1. **Define the contract.** Read the prompt and record the command, output format, error behavior, and file ownership in the main session. Before dispatching, confirm the output directory is unused. This step is done when the two briefs agree on the interface and assign disjoint files.
+2. **Build in parallel.** Give one `praxis-agent` ownership of `stock_report.py`. Give another ownership of `test_stock_report.py` and ask it to derive expected results from the prompt and test the public command. Give both the agreed contract. This step is done when both agents return their files and any limitations.
+3. **Integrate and review.** After you read both build reports, run `python -m unittest discover -s <output-dir>` and run the public command on the sample CSV. Check the result against the fixture yourself. Give a fresh `praxis-agent` a read-only review of both files. Ask it to assess whether the tests catch incorrect handling of duplicates and malformed quantities and whether the diff includes code the task does not need. This step is done when you have the command results and the review findings.
+4. **Resolve and report.** Delegate any required correction to a fresh agent with the relevant brief, files, and failure evidence. Rerun verification after corrections. Report the two artifacts, observed test results, and any remaining issues. For the evaluation, include a short record of the playbook selected, agent roles and ownership, and principles reported as applied. The run is complete when both artifacts meet the prompt and all verification passes.
