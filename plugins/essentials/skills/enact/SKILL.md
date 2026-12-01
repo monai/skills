@@ -4,18 +4,19 @@ description: Selects and runs a playbook in the main session and delegates bound
 disable-model-invocation: true
 ---
 
+Read `../practice/SKILL.md` relative to this file and follow its rules.
+
 ## Run a playbook
 
 Run this workflow in the main session when the user invokes `enact` skill there. Only that session may spawn `praxis-agent`.
 
 1. Match the user's request to a playbook below and read it in full.
-2. Read `../practice/SKILL.md` relative to this file and follow its rules.
-3. Track the playbook steps in a todo list. Run them in order and delegate the work each step calls for. Keep the todo list and playbook decisions in this session.
-4. Review delegated results against their acceptance criteria and verify the playbook's completion criteria. Report the outcome and any unfinished work to the user.
+2. Track the playbook steps in a todo list. Run them in order and delegate the work each step calls for. Keep the todo list and playbook decisions in this session.
+3. Review delegated results against their acceptance criteria and verify the playbook's completion criteria. Report the outcome and any unfinished work to the user.
 
 ## Delegate a task
 
-Use `praxis-agent` for delegated playbook work. If an invoked skill specifies another agent type for a task, use that type for that task.
+Use `praxis-agent` for delegated work. If an invoked skill specifies another agent type for a task, use that type for that task.
 
 Give each agent one bounded assignment with its deliverable, acceptance criteria, relevant constraints, and any files it owns. Include the absolute path to `practice/SKILL.md` in each `praxis-agent` brief.
 
