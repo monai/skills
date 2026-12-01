@@ -23,6 +23,14 @@ When a step calls for a subagent, spawn it yourself. Put the concrete work in it
 
 Use a fresh agent for each assignment, including retries and follow-ups. For continuing work, include the original brief, later directives, and any prior report and branch. Reuse an agent for new work only when it needs state that is costly to transfer, such as an active process or uncommitted changes.
 
+Use these models for praxis-agent:
+
+Agent | Model | Effort
+---|---|---
+Claude | sonnet-5.5 | medium
+Codex | gpt-6.2-sol | low
+Others | default | default
+
 ## Playbooks
 
 - [Implement](playbooks/implement.md) for spec or tickets implementation.
