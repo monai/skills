@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 ## Run a playbook
 
-Run this workflow in the main session when the user invokes `/skill:enact` there. In Praxis, only that session may spawn `praxis-agent`.
+Run this workflow in the main session when the user invokes `enact` skill there. Only that session may spawn `praxis-agent`.
 
 1. Match the user's request to a playbook below and read it in full.
 2. Read `../practice/SKILL.md` relative to this file and follow its rules.
