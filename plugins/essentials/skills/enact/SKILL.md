@@ -25,7 +25,6 @@ Use a fresh agent for each assignment, including retries and follow-ups. For con
 
 ## Playbooks
 
-- [Bug fix](playbooks/bug-fix.md) for a reported defect.
-- [Feature](playbooks/feature.md) for new or changed behavior.
+- [Implement](playbooks/implement.md) for spec or tickets implementation.
 - [Write a joke](playbooks/write-a-joke.md) for a request to write a joke.
 - [Praxis evaluation](playbooks/praxis-evaluation.md) when the user explicitly requests the Praxis evaluation.
