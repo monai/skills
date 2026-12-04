@@ -30,7 +30,7 @@ Agent | Model | Effort
 ---|---|---
 Claude | sonnet-5.5 | medium
 Codex | gpt-6.2-sol | low
-Others | default | default
+Pi | default | default
 
 ## Playbooks
 
