@@ -4,7 +4,7 @@ description: Defines shared working rules and when to load each principle.
 disable-model-invocation: true
 ---
 
-Before starting your work, read each principle whose trigger applies to your task. Check the triggers again if the work changes.
+Before each judgment, recommendation, or action, read each applicable principle you have yet to consult.
 
 When an instruction names a skill, check `../<skill-name>/SKILL.md` relative to this file. If the file exists, read it directly. Otherwise, look up the skill in the catalog.
 
