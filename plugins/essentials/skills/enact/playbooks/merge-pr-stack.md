@@ -1,6 +1,6 @@
 ### Merge PR stack
 
-Model overrides: haiku-5.5 medium, gpt-6-luna medium, default
+**Model overrides:** Claude: haiku-5.5 medium, Code: gpt-6-luna medium
 
 Merge PRs in a given sequence.
 
