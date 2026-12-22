@@ -36,5 +36,6 @@ Pi | default | default
 
 - [Implement](playbooks/implement.md) for spec or tickets implementation.
 - [Merge PR stack](playbooks/merge-pr-stack.md) for merging a sequence of PRs.
+- [Bump dependencies](playbooks/bump-dependencies.md) for merging dependency update PRs.
 - [Write a joke](playbooks/write-a-joke.md) for a request to write a joke.
 - [Praxis evaluation](playbooks/praxis-evaluation.md) when the user explicitly requests the Praxis evaluation.
