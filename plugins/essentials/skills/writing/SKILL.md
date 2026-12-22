@@ -59,7 +59,7 @@ Paths are under `references/`.
 | --- | --- |
 | `claude/prompting-claude-best-practices.md` | Target is a Claude model, or none is named. |
 | `openai/prompt-engineering.md` | Target is an OpenAI model, or none is named. |
-| `claude/prompting-claude-<model>.md` | The target is that Claude model: `opus-5-5`, `sonnet-5-5`, `haiku-5-5`, or `fable-5-2` (also for Mythos 5.2). |
+| `claude/prompting-claude-<model>.md` | The target is that Claude model: `opus-5-6`, `sonnet-5-6`, `haiku-5-5`, or `fable-5-2` (also for Mythos 5.2). |
 | `openai/gpt-6-astra.md` | Target is `gpt-6-astra`, `gpt-6.1-sol`, `gpt-6.1-terra`, or `gpt-6-luna`. |
 | `claude/skill-authoring-best-practices.md` | The text is a `SKILL.md` or a file it references. |
 
