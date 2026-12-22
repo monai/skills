@@ -34,6 +34,7 @@ Pi | default | default
 
 ## Playbooks
 
+- [Plan](playbooks/plan.md) for reaching a shared understanding of a problem.
 - [Implement](playbooks/implement.md) for spec or tickets implementation.
 - [Merge PR stack](playbooks/merge-pr-stack.md) for merging a sequence of PRs.
 - [Bump dependencies](playbooks/bump-dependencies.md) for merging dependency update PRs.
