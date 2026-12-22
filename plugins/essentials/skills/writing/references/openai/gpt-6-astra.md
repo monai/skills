@@ -65,7 +65,7 @@ You should infer the user's intent and task scope from the instructions and prio
 When the user expresses intent to perform new work or fix an existing issue, persist until the user's intended goal is complete. Progress autonomously towards the user's goal (e.g. creating isolated worktrees / checkouts if needed, resolving merge conflicts, read-only actions, creating draft PRs etc.) unless they are clearly destructive or irreversible.
 ```
 
-When the user's intent is unclear, the model is more likely to ask the user for clarification to proceed. Prompt the model to follow through if the user's prompt implies authorization:
+When the user’s intent is unclear, the model is more likely to ask the user for clarification to proceed. Prompt the model to follow through if the user’s prompt implies authorization:
 
 ```text
 When the user's prompt indicates a request for action, such as "can you...", "I want to...", "help me..." and similar expressions, treat these as instructions to do the work and take action. Do not stop at acknowledging capability (e.g. "Yes…"), proposing a plan, or offering to continue. Do not settle for a partial or "helpful enough" solution that does not fully satisfy the user's task to save time, effort or tokens. If a task requires sustained work, complete all the necessary work until the intended outcome is fulfilled.
@@ -79,7 +79,7 @@ Before asking the user clarifying questions, you should complete the work that i
 Do not introduce unsolicited warnings, disclaimers, approval flows, or safety/compliance checklists due to hypothetical risk.
 ```
 
-The model also likes to ask non-blocking questions as it's working by default, so adjust these prompts to match the level of autonomy your application needs.
+The model also likes to ask non-blocking questions as it’s working by default, so adjust these prompts to match the level of autonomy your application needs.
 
 ### Instruction following
 

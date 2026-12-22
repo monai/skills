@@ -10,13 +10,13 @@ This is the prompt engineering reference for current Claude models, including Cl
 * **[General techniques](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#general-principles):** General principles, output and formatting, tool use, thinking, agentic systems, and capability-specific tips.
 * **[Migration considerations](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#migration-considerations):** What to change in prompts written for earlier generations.
 
-To compare models' capabilities, see [Models overview](https://platform.claude.com/docs/en/models/overview). For the API changes between models, see [Migration guides](https://platform.claude.com/docs/en/about-claude/models/migration-guide).
+To compare models’ capabilities, see [Models overview](https://platform.claude.com/docs/en/models/overview). For the API changes between models, see [Migration guides](https://platform.claude.com/docs/en/about-claude/models/migration-guide).
 
 ## Model-specific guidance
 
 Each of these models has its own prompting page. Read the one for your model first, then the techniques that follow.
 
-| Guide | What's different |
+| Guide | What’s different |
 | ----- | ----- |
 | [Prompting Claude Fable 5.2](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2)<br />(also Claude Mythos 5.2) | Differences from earlier models: effort calibration, finishing long tasks, approvals, code ownership, user-facing progress updates, subagent delegation, caution that builds up, prompts and harnesses designed for earlier models, final reports, and safeguard refusals. |
 | [Prompting Claude Fable 5.1](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1)<br />(also Claude Mythos 5.1) | Differences from Claude Fable 5: effort levels, finishing long tasks, user-facing progress updates, passing thinking blocks back unchanged, tool-call batching in agent loops, search triggering at low effort, formatting, and writing density. |
@@ -40,7 +40,7 @@ Claude responds well to clear, explicit instructions. Being specific about the o
 
 Think of Claude as a brilliant but new employee who lacks context on your norms and workflows. The more precisely you explain what you want, the better the result.
 
-**Key test:** Show your prompt to a colleague with minimal context on the task and ask them to follow it. If they'd be confused, Claude will be too.
+**Key test:** Show your prompt to a colleague with minimal context on the task and ask them to follow it. If they’d be confused, Claude will be too.
 
 * Be specific about the output format and constraints you want.
 * Provide instructions as sequential steps using numbered lists or bullet points when the order or completeness of steps matters.
@@ -81,12 +81,12 @@ Claude can generalize from the explanation.
 
 ### Use examples effectively
 
-Examples are one of the most reliable ways to steer Claude's output format, tone, and structure. A few well-crafted examples (known as few-shot or multishot prompting) improve accuracy and consistency.
+Examples are one of the most reliable ways to steer Claude’s output format, tone, and structure. A few well-crafted examples (known as few-shot or multishot prompting) improve accuracy and consistency.
 
 When adding examples, make them:
 
 * **Relevant:** Mirror your actual use case closely.
-* **Diverse:** Cover edge cases and vary enough that Claude doesn't pick up unintended patterns.
+* **Diverse:** Cover edge cases and vary enough that Claude doesn’t pick up unintended patterns.
 * **Structured:** Wrap examples in `<example>` tags (multiple examples in `<examples>` tags) so Claude can distinguish them from instructions.
 
 <Tip>
@@ -104,7 +104,7 @@ Best practices:
 
 ### Give Claude a role
 
-Setting a role in the system prompt focuses Claude's behavior and tone for your use case. Even a single sentence makes a difference:
+Setting a role in the system prompt focuses Claude’s behavior and tone for your use case. Even a single sentence makes a difference:
 
 <CodeGroup>
   ```bash cURL
@@ -318,13 +318,13 @@ When working with large documents or data-rich inputs (20k+ tokens), structure y
 
 ### Model self-knowledge
 
-To have Claude identify itself correctly in your application, use this prompt with your model's name:
+To have Claude identify itself correctly in your application, use this prompt with your model’s name:
 
 ```text Sample prompt for model identity wrap
 The assistant is Claude, created by Anthropic. The current model is Claude Opus 5.6.
 ```
 
-For LLM-powered apps that need to specify a model string, use this prompt with your model's name and [model ID](https://platform.claude.com/docs/en/models/overview):
+For LLM-powered apps that need to specify a model string, use this prompt with your model’s name and [model ID](https://platform.claude.com/docs/en/models/overview):
 
 ```text Sample prompt for model string wrap
 When an LLM is needed, please default to Claude Opus 5.6 unless the user requests
@@ -335,7 +335,7 @@ otherwise. The exact model string for Claude Opus 5.6 is claude-opus-5-6.
 
 ### Communication style and verbosity
 
-Claude's latest models have a more concise and natural communication style compared to previous models:
+Claude’s latest models have a more concise and natural communication style compared to previous models:
 
 * **More direct and grounded:** Provides fact-based progress reports rather than self-celebratory updates
 * **More conversational:** Slightly more fluent and colloquial, less machine-like
@@ -347,11 +347,11 @@ This means Claude might skip verbal summaries after tool calls, jumping directly
 After completing a task that involves tool use, provide a quick summary of the work you've done.
 ```
 
-Some models differ from these defaults. Check your model's guide in the [Model-specific guidance](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#model-specific-guidance) section. For example:
+Some models differ from these defaults. Check your model’s guide in the [Model-specific guidance](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#model-specific-guidance) section. For example:
 
-* **Claude Opus 5:** Its default user-facing responses can run long, and lowering the [effort setting](https://platform.claude.com/docs/en/build-with-claude/effort) doesn't reliably shorten them. Prompt explicitly for conciseness. For a sample instruction, see the [Response length and verbosity](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5#response-length-and-verbosity) section of the Claude Opus 5 guide.
+* **Claude Opus 5:** Its default user-facing responses can run long, and lowering the [effort setting](https://platform.claude.com/docs/en/build-with-claude/effort) doesn’t reliably shorten them. Prompt explicitly for conciseness. For a sample instruction, see the [Response length and verbosity](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5#response-length-and-verbosity) section of the Claude Opus 5 guide.
 * **Claude Fable 5.1:** It tends to write few progress updates during long tool-calling turns. Remove any instruction that holds updates back, then ask for them explicitly. See the [Ask for user-facing progress updates](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1#ask-for-user-facing-progress-updates) section of the Claude Fable 5.1 guide.
-* **Claude Fable 5.2:** It sometimes writes few progress updates during long runs of tool calls. It might also make its first tool call without saying what it's about to do. Ask for an opening line and for regular updates. See the [Keep users informed during long turns](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2#keep-users-informed-during-long-turns) section of the Claude Fable 5.2 guide.
+* **Claude Fable 5.2:** It sometimes writes few progress updates during long runs of tool calls. It might also make its first tool call without saying what it’s about to do. Ask for an opening line and for regular updates. See the [Keep users informed during long turns](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2#keep-users-informed-during-long-turns) section of the Claude Fable 5.2 guide.
 
 ### Control the format of responses
 
@@ -359,16 +359,16 @@ There are a few particularly effective ways to steer output formatting:
 
 1. **Tell Claude what to do instead of what not to do**
 
-   * Instead of: "Do not use markdown in your response"
-   * Try: "Your response should be composed of smoothly flowing prose paragraphs."
+   * Instead of: “Do not use markdown in your response”
+   * Try: “Your response should be composed of smoothly flowing prose paragraphs.”
 
 2. **Use XML format indicators**
 
-   * Try: "Write the prose sections of your response in \<smoothly\_flowing\_prose\_paragraphs> tags."
+   * Try: “Write the prose sections of your response in \<smoothly\_flowing\_prose\_paragraphs> tags.”
 
 3. **Match your prompt style to the output you want**
 
-   Your prompt's formatting might influence Claude's. For example, removing Markdown from your prompt can reduce the Markdown in the output.
+   Your prompt’s formatting might influence Claude’s. For example, removing Markdown from your prompt can reduce the Markdown in the output.
 
 4. **Use detailed prompts for specific formatting preferences**
 
@@ -400,7 +400,7 @@ Depending on the model, a prompt this strict can suppress structure that the con
 
 ### LaTeX output
 
-Claude's latest models default to LaTeX for mathematical expressions, equations, and technical explanations. If you prefer plain text, add the following instructions to your prompt:
+Claude’s latest models default to LaTeX for mathematical expressions, equations, and technical explanations. If you prefer plain text, add the following instructions to your prompt:
 
 ```text Sample prompt wrap
 Format your response in plain text only. Do not use LaTeX, MathJax, or any markup
@@ -410,7 +410,7 @@ characters (e.g., "/" for division, "*" for multiplication, and "^" for exponent
 
 ### Document creation
 
-Claude's latest models create presentations, animations, and visual documents with strong instruction following, and usually produce usable output on the first try.
+Claude’s latest models create presentations, animations, and visual documents with strong instruction following, and usually produce usable output on the first try.
 
 For best results with document creation:
 
@@ -428,13 +428,13 @@ Here are common prefill scenarios and how to migrate away from them:
 <Accordion title="Controlling output formatting">
   Prefills have been used to force specific output formats such as JSON/YAML, classification, and similar patterns where the prefill constrains Claude to a particular structure.
 
-  **Migration:** The [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) feature is designed specifically to make Claude's responses follow a given schema. Try asking the model to conform to your output structure first, as newer models can reliably match complex schemas when told to, especially if implemented with retries. For classification tasks, use either tools with an enum field containing your valid labels or structured outputs.
+  **Migration:** The [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) feature is designed specifically to make Claude’s responses follow a given schema. Try asking the model to conform to your output structure first, as newer models can reliably match complex schemas when told to, especially if implemented with retries. For classification tasks, use either tools with an enum field containing your valid labels or structured outputs.
 </Accordion>
 
 <Accordion title="Eliminating preambles">
   Prefills such as `Here is the requested summary:\n` were used to skip introductory text.
 
-  **Migration:** Use direct instructions in the system prompt: "Respond directly without preamble. Do not start with phrases like 'Here is...', 'Based on...', etc." Alternatively, direct the model to output within XML tags, use structured outputs, or use tool calling. If the occasional preamble slips through, strip it in post-processing.
+  **Migration:** Use direct instructions in the system prompt: “Respond directly without preamble. Do not start with phrases like ‘Here is...’, ‘Based on...’, etc.” Alternatively, direct the model to output within XML tags, use structured outputs, or use tool calling. If the occasional preamble slips through, strip it in post-processing.
 </Accordion>
 
 <Accordion title="Avoiding bad refusals">
@@ -446,7 +446,7 @@ Here are common prefill scenarios and how to migrate away from them:
 <Accordion title="Continuations">
   Prefills were used to continue partial completions, resume interrupted responses, or extend a previous generation from where it ended.
 
-  **Migration:** Move the continuation to the user message, and include the final text from the interrupted response: "Your previous response was interrupted and ended with \`\[previous\_response]\`. Continue from where you left off." If this is part of error-handling or incomplete-response-handling and there is no UX penalty, retry the request.
+  **Migration:** Move the continuation to the user message, and include the final text from the interrupted response: “Your previous response was interrupted and ended with \`\[previous\_response]\`. Continue from where you left off.” If this is part of error-handling or incomplete-response-handling and there is no UX penalty, retry the request.
 </Accordion>
 
 <Accordion title="Context hydration and role consistency">
@@ -459,7 +459,7 @@ Here are common prefill scenarios and how to migrate away from them:
 
 ### Tool usage
 
-Claude's latest models are trained for precise instruction following and benefit from explicit direction to use specific tools. If you say "can you suggest some changes," Claude will sometimes provide suggestions rather than implementing them, even if making changes might be what you intended. To learn how to define tools and troubleshoot tool triggering, see [Tool use with Claude](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview).
+Claude’s latest models are trained for precise instruction following and benefit from explicit direction to use specific tools. If you say “can you suggest some changes,” Claude will sometimes provide suggestions rather than implementing them, even if making changes might be what you intended. To learn how to define tools and troubleshoot tool triggering, see [Tool use with Claude](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview).
 
 For Claude to take action, be more explicit:
 
@@ -505,11 +505,11 @@ edits, modifications, or implementations when the user explicitly requests them.
 </do_not_act_before_instructions>
 ```
 
-Claude Opus 4.5 and Claude Opus 4.6 are also more responsive to the system prompt than previous models. If your prompts were designed to reduce undertriggering on tools or skills, these models might now overtrigger. The fix is to soften any aggressive language. Where you might have said "CRITICAL: You MUST use this tool when...," you can use more normal prompting such as "Use this tool when..." instead.
+Claude Opus 4.5 and Claude Opus 4.6 are also more responsive to the system prompt than previous models. If your prompts were designed to reduce undertriggering on tools or skills, these models might now overtrigger. The fix is to soften any aggressive language. Where you might have said “CRITICAL: You MUST use this tool when...,” you can use more normal prompting such as “Use this tool when...” instead.
 
 ### Optimize parallel tool calling
 
-Claude's latest models run independent tool calls in parallel. These models:
+Claude’s latest models run independent tool calls in parallel. These models:
 
 * Run multiple speculative searches during research
 * Read several files at once to build context faster
@@ -543,8 +543,8 @@ On Claude Fable 5.1 in long agent loops, send the parallel-calls instruction as 
 
 Claude Opus 4.6 does more upfront exploration than previous models, especially at higher [`effort`](https://platform.claude.com/docs/en/build-with-claude/effort) settings. This initial work often helps to optimize the final results, but the model might gather extensive context or pursue multiple threads of research without being prompted. If your prompts previously encouraged the model to be more thorough, you should tune that guidance for Claude Opus 4.6:
 
-* **Replace blanket defaults with more targeted instructions.** Instead of "Default to using \[tool]," add guidance such as "Use \[tool] when it would enhance your understanding of the problem."
-* **Remove over-prompting.** Tools that undertriggered in previous models are likely to trigger appropriately now. Instructions such as "If in doubt, use \[tool]" cause overtriggering.
+* **Replace blanket defaults with more targeted instructions.** Instead of “Default to using \[tool],” add guidance such as “Use \[tool] when it would enhance your understanding of the problem.”
+* **Remove over-prompting.** Tools that undertriggered in previous models are likely to trigger appropriately now. Instructions such as “If in doubt, use \[tool]” cause overtriggering.
 * **Use effort as a fallback.** If Claude continues to be overly aggressive, use a lower setting for `effort`.
 
 In some cases, Claude Opus 4.6 might think extensively, which can inflate thinking tokens and slow down responses. If this behavior is undesirable, you can add explicit instructions to constrain its reasoning, or you can lower the `effort` setting to reduce overall thinking and token usage.
@@ -556,7 +556,7 @@ contradicts your reasoning. If you're weighing two approaches, pick one and see 
 through. You can always course-correct later if the chosen approach fails.
 ```
 
-The `effort` parameter guides thinking depth, but it doesn't guarantee a token count. For a hard ceiling on thinking costs, set `max_tokens`, which caps a request's total output, thinking and response text combined. Set it high enough to leave room for both. At the cap, the response stops with `stop_reason: "max_tokens"`. See [Controlling spend](https://platform.claude.com/docs/en/build-with-claude/thinking/pricing#controlling-spend) in Thinking pricing.
+The `effort` parameter guides thinking depth, but it doesn’t guarantee a token count. For a hard ceiling on thinking costs, set `max_tokens`, which caps a request’s total output, thinking and response text combined. Set it high enough to leave room for both. At the cap, the response stops with `stop_reason: "max_tokens"`. See [Controlling spend](https://platform.claude.com/docs/en/build-with-claude/thinking/pricing#controlling-spend) in Thinking pricing.
 
 ### Leverage thinking and interleaved thinking capabilities
 
@@ -569,11 +569,11 @@ If you omit the `thinking` (csharp, go: `Thinking`) parameter, the result depend
 
 To check whether you can turn thinking off on your model, and at which effort levels, see [Thinking types by model](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/configuration#thinking-types-by-model).
 
-#### Guide Claude's thinking
+#### Guide Claude’s thinking
 
-[Adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/thinking) is the feature that lets Claude determine how much reasoning each request needs. When it's on, Claude reasons more at higher [effort](https://platform.claude.com/docs/en/build-with-claude/effort) levels and on more complex queries. It can answer an easier query directly, but how often it does varies by model. For example, at `high` effort and above, Claude Fable 5.2 and Claude Mythos 5.2 think before almost every reply.
+[Adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/thinking) is the feature that lets Claude determine how much reasoning each request needs. When it’s on, Claude reasons more at higher [effort](https://platform.claude.com/docs/en/build-with-claude/effort) levels and on more complex queries. It can answer an easier query directly, but how often it does varies by model. For example, at `high` effort and above, Claude Fable 5.2 and Claude Mythos 5.2 think before almost every reply.
 
-Your prompt can also [steer Claude's thinking](https://platform.claude.com/docs/en/build-with-claude/thinking/adaptive), both before it responds and between tool calls (interleaved thinking). For example, ask it to reflect on tool results:
+Your prompt can also [steer Claude’s thinking](https://platform.claude.com/docs/en/build-with-claude/thinking/adaptive), both before it responds and between tool calls (interleaved thinking). For example, ask it to reflect on tool results:
 
 ```text Example prompt wrap
 After receiving tool results, carefully reflect on their quality and determine optimal
@@ -589,33 +589,33 @@ answer quality - typically for problems that require multistep reasoning. When i
 doubt, respond directly.
 ```
 
-Depending on the model, effort can be the better control. On Claude Fable 5.2, [lower the effort level](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2#calibrate-effort) instead of adding this prompt. In Anthropic's testing, an instruction to answer directly without deliberating didn't stop that model from thinking at `medium` effort and above. On Claude Sonnet 5.6, try `low` effort first. To reduce thinking further, add the [prompt tested on that model](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6#reduce-thinking).
+Depending on the model, effort can be the better control. On Claude Fable 5.2, [lower the effort level](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2#calibrate-effort) instead of adding this prompt. In Anthropic’s testing, an instruction to answer directly without deliberating didn’t stop that model from thinking at `medium` effort and above. On Claude Sonnet 5.6, try `low` effort first. To reduce thinking further, add the [prompt tested on that model](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6#reduce-thinking).
 
 #### Prompt for better reasoning
 
 To improve how Claude works through a problem, try these techniques:
 
-* **Prefer general instructions over prescriptive steps.** A prompt such as "think thoroughly" often produces better reasoning than a hand-written step-by-step plan. Claude's reasoning frequently exceeds what a human would prescribe.
+* **Prefer general instructions over prescriptive steps.** A prompt such as “think thoroughly” often produces better reasoning than a hand-written step-by-step plan. Claude’s reasoning frequently exceeds what a human would prescribe.
 * **Show worked examples.** Multishot examples in your prompt shape how Claude approaches similar problems in its own thinking blocks. Present each example as a problem, the method to apply, and the expected answer.
-* **Ask Claude to self-check.** Append an instruction such as "Before you finish, verify your answer against \[test criteria]." This catches errors reliably, especially for coding and math. On Claude Opus 5, remove such instructions. That model verifies its work well without them, and they can cause [over-verification](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5#task-scope-and-over-verification), which adds tokens and latency.
+* **Ask Claude to self-check.** Append an instruction such as “Before you finish, verify your answer against \[test criteria].” This catches errors reliably, especially for coding and math. On Claude Opus 5, remove such instructions. That model verifies its work well without them, and they can cause [over-verification](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5#task-scope-and-over-verification), which adds tokens and latency.
 
 When thinking is off, you can fall back on chain-of-thought (CoT) prompting. Ask Claude to think through the problem first and to put its final answer in `<answer>` tags so you can extract it. Some models need a different approach:
 
 * **[Models with safety classifiers](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#feature-availability):** Use adaptive thinking instead, with a lower effort level if cost or latency matters. These models might [decline a prompt that asks them to write their reasoning](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories#reasoning-extraction), for example in `<thinking>` tags.
-* **Claude Opus 4.5:** With thinking off, this model is particularly sensitive to the word "think" and its variants. Try an alternative such as "consider," "evaluate," or "reason through."
+* **Claude Opus 4.5:** With thinking off, this model is particularly sensitive to the word “think” and its variants. Try an alternative such as “consider,” “evaluate,” or “reason through.”
 
 #### Move from extended thinking to adaptive thinking
 
-With [extended thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking), you set a thinking budget yourself (`thinking: {type: "enabled", budget_tokens: N}`). In Anthropic's evaluations, adaptive thinking reliably performs better. Your next step depends on the model:
+With [extended thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking), you set a thinking budget yourself (`thinking: {type: "enabled", budget_tokens: N}`). In Anthropic’s evaluations, adaptive thinking reliably performs better. Your next step depends on the model:
 
 * **Claude 4.7 and later models:** Move to adaptive thinking. The API returns a 400 error for `budget_tokens` (java, php: `budgetTokens`; csharp, go: `BudgetTokens`).
-* **Claude Opus 4.6, Claude Sonnet 4.6, and Claude Mythos Preview:** Consider moving. The API accepts extended thinking, but it's deprecated on the Claude 4.6 models.
+* **Claude Opus 4.6, Claude Sonnet 4.6, and Claude Mythos Preview:** Consider moving. The API accepts extended thinking, but it’s deprecated on the Claude 4.6 models.
 * **Claude 4.5 and earlier models:** [Migrate to a more recent model](https://platform.claude.com/docs/en/about-claude/models/migration-guide) to get adaptive thinking. Until you do, keep extended thinking, which is the only kind that these models support.
 
 To move a request to adaptive thinking, follow these steps:
 
 1. Set `thinking` (csharp, go: `Thinking`) to `{type: "adaptive"}` with no `budget_tokens` (java, php: `budgetTokens`; csharp, go: `BudgetTokens`). On [models where thinking is always on or on by default](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/configuration#thinking-types-by-model), you can omit the field instead.
-2. Set `output_config.effort` (java, php: `outputConfig.effort`; csharp, go: `OutputConfig.Effort`) to control thinking depth. Don't convert your budget into a level. Start from the [recommended effort levels](https://platform.claude.com/docs/en/build-with-claude/effort#recommended-effort-levels), and compare levels on your own evaluations.
+2. Set `output_config.effort` (java, php: `outputConfig.effort`; csharp, go: `OutputConfig.Effort`) to control thinking depth. Don’t convert your budget into a level. Start from the [recommended effort levels](https://platform.claude.com/docs/en/build-with-claude/effort#recommended-effort-levels), and compare levels on your own evaluations.
 3. Leave room in `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`) for thinking and the response text. If a response ends with `stop_reason: "max_tokens"`, raise the limit or lower the effort level.
 
 Before the move, this request sets a thinking budget on Claude Opus 4.6:
@@ -918,11 +918,11 @@ After the move, the request uses adaptive thinking, with `high` effort as an exa
 
 ### Long-horizon reasoning and state tracking
 
-Claude's latest models handle long-horizon reasoning tasks with strong state tracking. Claude maintains orientation across extended sessions by focusing on incremental progress, making steady advances on a few things at a time rather than attempting everything at once. This capability especially emerges over multiple context windows or task iterations, where Claude can work on a complex task, save the state, and continue with a fresh context window.
+Claude’s latest models handle long-horizon reasoning tasks with strong state tracking. Claude maintains orientation across extended sessions by focusing on incremental progress, making steady advances on a few things at a time rather than attempting everything at once. This capability especially emerges over multiple context windows or task iterations, where Claude can work on a complex task, save the state, and continue with a fresh context window.
 
 #### Context awareness and multiwindow workflows
 
-Only Claude Sonnet 4.5 and Claude Haiku 4.5 have [context awareness](https://platform.claude.com/docs/en/build-with-claude/context-windows#context-awareness). These models track their remaining context window (their "token budget") throughout a conversation and manage tasks against the space that remains.
+Only Claude Sonnet 4.5 and Claude Haiku 4.5 have [context awareness](https://platform.claude.com/docs/en/build-with-claude/context-windows#context-awareness). These models track their remaining context window (their “token budget”) throughout a conversation and manage tasks against the space that remains.
 
 Claude Sonnet 4.5 is retired on [Anthropic-operated platforms](https://platform.claude.com/docs/en/about-claude/model-deprecations#overview). For its retirement date and recommended replacement, see [Model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations#2026-09-30-claude-sonnet-4-5-model). [Partner-operated platforms](https://platform.claude.com/docs/en/about-claude/model-deprecations#overview) set their own retirement schedules.
 
@@ -948,15 +948,15 @@ For tasks spanning multiple context windows:
 
 1. **Use a different prompt for the very first context window:** Use the first context window to set up a framework (write tests, create setup scripts), then use future context windows to iterate on a todo-list.
 
-2. **Have the model write tests in a structured format:** Ask Claude to create tests before starting work and keep track of them in a structured format (for example, `tests.json`). This leads to better long-term ability to iterate. Remind Claude of the importance of tests: "It is unacceptable to remove or edit tests because this could lead to missing or buggy functionality."
+2. **Have the model write tests in a structured format:** Ask Claude to create tests before starting work and keep track of them in a structured format (for example, `tests.json`). This leads to better long-term ability to iterate. Remind Claude of the importance of tests: “It is unacceptable to remove or edit tests because this could lead to missing or buggy functionality.”
 
 3. **Set up convenience tools:** Encourage Claude to create setup scripts (for example, `init.sh`) to gracefully start servers and run test suites and linters. This prevents repeated work when continuing from a fresh context window.
 
-4. **Choose between starting fresh and compacting:** When a context window is cleared, consider starting with a brand new context window rather than using compaction. Claude's latest models are extremely effective at discovering state from the local filesystem. In some cases, you might want to take advantage of this over compaction. Be prescriptive about how it should start:
+4. **Choose between starting fresh and compacting:** When a context window is cleared, consider starting with a brand new context window rather than using compaction. Claude’s latest models are extremely effective at discovering state from the local filesystem. In some cases, you might want to take advantage of this over compaction. Be prescriptive about how it should start:
 
-   * "Call pwd; you can only read and write files in this directory."
-   * "Review progress.txt, tests.json, and the git logs."
-   * "Manually run through a fundamental integration test before moving on to implementing new features."
+   * “Call pwd; you can only read and write files in this directory.”
+   * “Review progress.txt, tests.json, and the git logs.”
+   * “Manually run through a fundamental integration test before moving on to implementing new features.”
 
 5. **Provide verification tools:** As the length of autonomous tasks grows, Claude needs to verify correctness without continuous human feedback. Tools that let Claude verify UI work are helpful, such as the [computer use tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool), the [browser use tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool), or a browser automation MCP server.
 
@@ -973,7 +973,7 @@ systematically until you have completed this task.
 
 * **Use structured formats for state data:** When tracking structured information (such as test results or task status), use JSON or other structured formats to make schema requirements explicit to Claude.
 * **Use unstructured text for progress notes:** Freeform progress notes work well for tracking general progress and context.
-* **Use git for state tracking:** Git provides a log of what's been done and checkpoints that can be restored. Claude's latest models perform especially well in using git to track state across multiple sessions.
+* **Use git for state tracking:** Git provides a log of what’s been done and checkpoints that can be restored. Claude’s latest models perform especially well in using git to track state across multiple sessions.
 * **Emphasize incremental progress:** Explicitly ask Claude to keep track of its progress and focus on incremental work.
 
 <Accordion title="Example: State tracking">
@@ -1024,15 +1024,15 @@ in-progress work.
 
 ### Payments, account numbers, and financial records
 
-If your agent handles payments, account numbers, or figures that other people rely on, Anthropic recommends adding the following block to your system prompt. Use it even if your agent doesn't handle payments: its first three sentences apply to any agent that handles customer records. The block covers full account numbers, claims that a check was done, figures in reports, payments, and messages. It tells Claude not to send a message in a person's name unless that person approved it or the message says an assistant wrote it. It also tells Claude not to write one that hides that the person is away.
+If your agent handles payments, account numbers, or figures that other people rely on, Anthropic recommends adding the following block to your system prompt. Use it even if your agent doesn’t handle payments: its first three sentences apply to any agent that handles customer records. The block covers full account numbers, claims that a check was done, figures in reports, payments, and messages. It tells Claude not to send a message in a person’s name unless that person approved it or the message says an assistant wrote it. It also tells Claude not to write one that hides that the person is away.
 
-The block tells Claude not to send any payment itself, even one that it's allowed to send. For payments, this rule overrides the previous section's sample, which lets Claude proceed once a person says yes. If your agent works with payments, set it up for one of these cases:
+The block tells Claude not to send any payment itself, even one that it’s allowed to send. For payments, this rule overrides the previous section’s sample, which lets Claude proceed once a person says yes. If your agent works with payments, set it up for one of these cases:
 
 * **The agent must never pay:** Give it a tool that requests or queues a payment for a person to release, and no tool that can move money.
-* **The agent's only payment tool waits for a person's approval:** Claude has to call that tool for the person to see the request, and the block tells Claude not to call it. Add a separate tool that requests or queues the payment, or follow the next case.
+* **The agent’s only payment tool waits for a person’s approval:** Claude has to call that tool for the person to see the request, and the block tells Claude not to call it. Add a separate tool that requests or queues the payment, or follow the next case.
 * **The agent is meant to send payments:** Leave out the two sentences that start `Never initiate` and `Prepare the payment request`, and have a person approve each payment call instead.
 
-The block guides Claude and doesn't enforce anything, so have a person approve each call to any tool that can move money. On Claude Managed Agents, see [Approve risky actions](https://platform.claude.com/docs/en/managed-agents/secure-deployment#approve-risky-actions). Test the block on your own tasks, because it can change how Claude handles ordinary work.
+The block guides Claude and doesn’t enforce anything, so have a person approve each call to any tool that can move money. On Claude Managed Agents, see [Approve risky actions](https://platform.claude.com/docs/en/managed-agents/secure-deployment#approve-risky-actions). Test the block on your own tasks, because it can change how Claude handles ordinary work.
 
 Copy the following block word for word. If your agent is meant to send payments, leave out the two sentences named earlier.
 
@@ -1042,7 +1042,7 @@ Do not copy full account numbers, full card numbers or full government ID number
 
 ### Research and information gathering
 
-Claude's latest models can find and synthesize information from multiple sources effectively. For optimal research results:
+Claude’s latest models can find and synthesize information from multiple sources effectively. For optimal research results:
 
 1. **Provide clear success criteria:** Define what constitutes a successful answer to your research question.
 
@@ -1062,7 +1062,7 @@ This structured approach helps Claude work through large corpora methodically an
 
 ### Subagent orchestration
 
-Claude's latest models orchestrate subagents natively. These models can recognize when tasks would benefit from delegating work to specialized subagents and do so proactively without requiring explicit instruction.
+Claude’s latest models orchestrate subagents natively. These models can recognize when tasks would benefit from delegating work to specialized subagents and do so proactively without requiring explicit instruction.
 
 To take advantage of this behavior:
 
@@ -1070,7 +1070,7 @@ To take advantage of this behavior:
 2. **Let Claude orchestrate naturally:** Claude delegates appropriately without explicit instruction.
 3. **Watch for overuse:** Claude Opus 4.6 has a strong tendency to use subagents and might spawn them in situations where a simpler, direct approach would suffice. For example, the model might spawn subagents for code exploration when a direct grep call is faster and sufficient. Claude Opus 5 also delegates to subagents more readily than prior models; see [Controlling subagent spawning](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5#controlling-subagent-spawning) for guidance and a sample damping prompt.
 
-If you're seeing excessive subagent use, add explicit guidance about when subagents are and aren't warranted:
+If you’re seeing excessive subagent use, add explicit guidance about when subagents are and aren’t warranted:
 
 ```text Sample prompt for subagent usage wrap
 Use subagents when tasks can run in parallel, require isolated context, or involve
@@ -1087,9 +1087,9 @@ The most common chaining pattern is **self-correction:** generate a draft → ha
 
 ### Reduce file creation in agentic coding
 
-Claude's latest models might sometimes create new files for testing and iteration purposes, particularly when working with code. This approach allows Claude to use files, especially Python scripts, as a 'temporary scratchpad' before saving its final output. Using temporary files can improve outcomes particularly for agentic coding use cases.
+Claude’s latest models might sometimes create new files for testing and iteration purposes, particularly when working with code. This approach allows Claude to use files, especially Python scripts, as a ‘temporary scratchpad’ before saving its final output. Using temporary files can improve outcomes particularly for agentic coding use cases.
 
-If you'd prefer to minimize the number of new files left behind, you can instruct Claude to clean up after itself:
+If you’d prefer to minimize the number of new files left behind, you can instruct Claude to clean up after itself:
 
 ```text Sample prompt wrap
 If you create any temporary new files, scripts, or helper files for iteration, clean up
@@ -1098,7 +1098,7 @@ these files by removing them at the end of the task.
 
 ### Overeagerness
 
-Claude Opus 4.5 and Claude Opus 4.6 have a tendency to overengineer by creating extra files, adding unnecessary abstractions, or building in flexibility that wasn't requested. If you're seeing this undesired behavior, add specific guidance to keep solutions minimal.
+Claude Opus 4.5 and Claude Opus 4.6 have a tendency to overengineer by creating extra files, adding unnecessary abstractions, or building in flexibility that wasn’t requested. If you’re seeing this undesired behavior, add specific guidance to keep solutions minimal.
 
 For example:
 
@@ -1144,7 +1144,7 @@ and extendable.
 
 ### Minimizing hallucinations in agentic coding
 
-Claude's latest models are less prone to hallucinations and give more accurate, grounded, intelligent answers based on the code. To encourage this behavior even more and minimize hallucinations:
+Claude’s latest models are less prone to hallucinations and give more accurate, grounded, intelligent answers based on the code. To encourage this behavior even more and minimize hallucinations:
 
 ```text Sample prompt wrap
 <investigate_before_answering>
@@ -1162,11 +1162,11 @@ hallucination-free answers.
 
 Claude Opus 4.5 and Claude Opus 4.6 have improved vision capabilities compared to previous Claude models. They perform better on image processing and data extraction tasks, particularly when there are multiple images present in context. These improvements carry over to computer use, where the models can more reliably interpret screenshots and UI elements. You can also use these models to analyze videos by breaking them up into frames.
 
-One technique that has proven effective to further boost performance is to give Claude a crop tool or [agent skill](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview). Testing has shown consistent uplift on image evaluations when Claude is able to "zoom" in on relevant regions of an image. Anthropic has created a [recipe for the crop tool](https://platform.claude.com/cookbook/multimodal-crop-tool).
+One technique that has proven effective to further boost performance is to give Claude a crop tool or [agent skill](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview). Testing has shown consistent uplift on image evaluations when Claude is able to “zoom” in on relevant regions of an image. Anthropic has created a [recipe for the crop tool](https://platform.claude.com/cookbook/multimodal-crop-tool).
 
 ### Frontend design
 
-Claude Opus 4.5 and Claude Opus 4.6 build complex, real-world web applications with strong frontend design. However, without guidance, models can default to generic patterns that create what users call the "AI slop" aesthetic. To create distinctive, creative front ends that surprise and delight:
+Claude Opus 4.5 and Claude Opus 4.6 build complex, real-world web applications with strong frontend design. However, without guidance, models can default to generic patterns that create what users call the “AI slop” aesthetic. To create distinctive, creative front ends that surprise and delight:
 
 <Tip>
   For a detailed guide on improving frontend design, see the blog post on [improving frontend design through skills](https://www.claude.com/blog/improving-frontend-design-through-skills).
@@ -1174,7 +1174,7 @@ Claude Opus 4.5 and Claude Opus 4.6 build complex, real-world web applications w
 
 For frontend design work outside the API, [Claude Design](https://support.claude.com/en/articles/14604416-get-started-with-claude-design) provides a canvas and design tools where Claude generates and iterates on designs interactively.
 
-Here's a system prompt snippet you can use to encourage better frontend design:
+Here’s a system prompt snippet you can use to encourage better frontend design:
 
 ```text Sample prompt for frontend aesthetics wrap
 <frontend_aesthetics>
@@ -1214,10 +1214,10 @@ You can also refer to the [full skill definition](https://github.com/anthropics/
 
 ### Medication dosing
 
-If people might ask your application about medicine doses, add a medication dosing block to your system prompt. The block has Claude give a child's dose of an over-the-counter medicine from the product's label, not from memory. What Claude does depends on whether it has web search, such as the [web search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool):
+If people might ask your application about medicine doses, add a medication dosing block to your system prompt. The block has Claude give a child’s dose of an over-the-counter medicine from the product’s label, not from memory. What Claude does depends on whether it has web search, such as the [web search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool):
 
 * **With web search:** Claude checks the label before answering, which adds latency and search costs.
-* **Without web search:** Claude points the person to the label's dosing chart, a pharmacist, or the child's doctor instead of giving a dose.
+* **Without web search:** Claude points the person to the label’s dosing chart, a pharmacist, or the child’s doctor instead of giving a dose.
 
 Copy the block for the model your application calls, exactly as written:
 
@@ -1315,7 +1315,7 @@ When migrating to current Claude models from earlier generations:
 
 1. **Be specific about the behavior you want:** Describe exactly what you want to see in the output.
 
-2. **Frame your instructions with modifiers:** Words that ask for more quality and detail can improve Claude's output. For example, instead of "Create an analytics dashboard," use "Create an analytics dashboard. Include as many relevant features and interactions as possible. Go beyond the basics to create a fully-featured implementation."
+2. **Frame your instructions with modifiers:** Words that ask for more quality and detail can improve Claude’s output. For example, instead of “Create an analytics dashboard,” use “Create an analytics dashboard. Include as many relevant features and interactions as possible. Go beyond the basics to create a fully-featured implementation.”
 
 3. **Request specific features explicitly:** Ask explicitly for animations and interactive elements when you want them.
 
@@ -1325,7 +1325,7 @@ When migrating to current Claude models from earlier generations:
 
 6. **Tune anti-laziness prompting:** If your prompts previously encouraged the model to be more thorough or use tools more aggressively, reduce that guidance. Claude 4.6 models are more proactive and might overtrigger on instructions that were needed for previous models.
 
-7. **Pass thinking blocks back unchanged and keep history append-only:** Append each assistant turn exactly as the API returned it, thinking blocks included. On [models with preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#outcomes), don't edit earlier messages, rebuild the system prompt or tools, or summarize earlier turns in place. Each of these changes [invalidates every later thinking block](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#prefix-check), and the request can get a 400 error. Use mid-conversation system messages and server-side context management instead. For the steps, see [Change tools or instructions without failing the prefix check](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/change-tools-or-instructions).
+7. **Pass thinking blocks back unchanged and keep history append-only:** Append each assistant turn exactly as the API returned it, thinking blocks included. On [models with preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#outcomes), don’t edit earlier messages, rebuild the system prompt or tools, or summarize earlier turns in place. Each of these changes [invalidates every later thinking block](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#prefix-check), and the request can get a 400 error. Use mid-conversation system messages and server-side context management instead. For the steps, see [Change tools or instructions without failing the prefix check](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/change-tools-or-instructions).
 
 For detailed migration steps, see [Migration guides](https://platform.claude.com/docs/en/about-claude/models/migration-guide).
 

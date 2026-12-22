@@ -795,7 +795,7 @@ curl --fail-with-body --silent --show-error https://api.openai.com/v1/responses 
 
 #### Save on cost and latency with prompt caching
 
-Put reusable instructions in the first `developer` message in the Responses `input` array or the Chat Completions `messages` array. Put examples and reference material you reuse before the user's changing input. This keeps the shared prefix eligible for [prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching.md).
+Put reusable instructions in the first `developer` message in the Responses `input` array or the Chat Completions `messages` array. Put examples and reference material you reuse before the user’s changing input. This keeps the shared prefix eligible for [prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching.md).
 
 ## Few-shot learning
 
@@ -889,13 +889,13 @@ Start with the [GPT-6.3 prompting best practices](https://developers.openai.com/
 
 #### Coding
 
-For coding tasks, define the agent's role, show how to use tools, and specify which tests to run. Include any Markdown formatting requirements.
+For coding tasks, define the agent’s role, show how to use tools, and specify which tests to run. Include any Markdown formatting requirements.
 
 **Explicit role and workflow guidance**
 Frame the model as a software engineering agent with well-defined responsibilities. Provide clear instructions for using tools like `functions.run` for code tasks, and specify when not to use certain modes—for example, avoid interactive execution unless necessary.
 
 **Testing and validation**
-Instruct the model to test changes with unit tests or Python commands, and validate patches carefully since tools like `apply_patch` may return "Done" even on failure.
+Instruct the model to test changes with unit tests or Python commands, and validate patches carefully since tools like `apply_patch` may return “Done” even on failure.
 
 **Tool use examples**
 Include concrete examples of how to invoke commands with the provided functions, which improves reliability and adherence to expected workflows.
