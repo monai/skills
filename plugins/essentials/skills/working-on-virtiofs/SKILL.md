@@ -1,6 +1,6 @@
 ---
 name: working-on-virtiofs
-description: "Works with files and git on a virtiofs mount shared with a macOS host. Use when `findmnt -no FSTYPE -T .` prints `virtiofs`, or when git shows every tracked file as deleted."
+description: "Works with files and git on a virtiofs mount. Use when git shows every tracked file as deleted."
 ---
 
 # Working on virtiofs
@@ -11,7 +11,7 @@ An **index gap** is the few seconds after git renames a new index file over the 
 
 ## Files
 
-- The host filesystem ignores letter case: `Foo` and `foo` are the same file. Do not create two paths that differ only in case. After a rename that changes only case, check the new name with `ls`.
+- The host filesystem can ignore letter case. Then `Foo` and `foo` are the same file, so creating one overwrites the other, and a rename that changes only case can fail.
 - If a file looks stale or missing after a change made on the host, run `touch` on it and read it again.
 
 ## Git
